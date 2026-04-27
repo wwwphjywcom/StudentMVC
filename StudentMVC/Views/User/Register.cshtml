@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "用户注册";
+}
+<h1>用户注册</h1>
+<hr />
+
+<div class="col-md-4">
+    <form asp-action="Register">
+        <div class="text-danger">@ViewBag.Msg</div>
+
+        <div class="mt-2">
+            <label>账号</label>
+            <input name="Username" class="form-control" required />
+        </div>
+
+        <div class="mt-2">
+            <label>密码</label>
+            <input name="Password" type="password" class="form-control" required />
+        </div>
+
+        <div class="mt-2">
+            <label>真实姓名</label>
+            <input name="RealName" class="form-control" />
+        </div>
+
+        <div class="mt-3">
+            <button type="submit" class="btn btn-primary">注册</button>
+            <a asp-action="Login" class="btn btn-link">已有账号？去登录</a>
+        </div>
+    </form>
+</div>

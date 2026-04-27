@@ -1,0 +1,92 @@
+﻿@model StudentMVC.Common.PageList<StudentMVC.Models.Student>
+@{
+    ViewData["Title"] = "学生列表";
+}
+<h1>学生列表</h1>
+
+<!--23、 搜索框 -->
+<form asp-action="Index" method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="searchString" placeholder="输入姓名或地址搜索" class="form-control" />
+        <button class="btn btn-outline-secondary" type="submit">搜索</button>
+        <a asp-action="Index" class="btn btn-outline-dark">重置</a>
+    </div>
+</form>
+
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">新增学生</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>编号</th>
+            <th>姓名</th>
+            <th>年龄</th>
+            <th>地址</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.Age</td>
+                <td>@item.Address</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">编辑</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger ms-1">删除</a>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- 分页条（修复语法错误版） -->
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <div>总共 @Model.TotalCount 条数据，第 @Model.PageIndex / @Model.TotalPages 页</div>
+    <div>
+        @if (Model.PageIndex > 1)
+        {
+            <a asp-action="Index" asp-route-pageIndex="1" asp-route-searchString="@ViewData["Search"]"
+               class="btn btn-sm btn-outline-secondary">首页</a>
+        }
+        else
+        {
+            <button class="btn btn-sm btn-outline-secondary" disabled>首页</button>
+        }
+
+        @if (Model.HasPreviousPage)
+        {
+            <a asp-action="Index" asp-route-pageIndex="@(Model.PageIndex - 1)" asp-route-searchString="@ViewData["Search"]"
+               class="btn btn-sm btn-outline-secondary ms-1">上一页</a>
+        }
+        else
+        {
+            <button class="btn btn-sm btn-outline-secondary ms-1" disabled>上一页</button>
+        }
+
+        @if (Model.HasNextPage)
+        {
+            <a asp-action="Index" asp-route-pageIndex="@(Model.PageIndex + 1)" asp-route-searchString="@ViewData["Search"]"
+               class="btn btn-sm btn-outline-secondary ms-1">下一页</a>
+        }
+        else
+        {
+            <button class="btn btn-sm btn-outline-secondary ms-1" disabled>下一页</button>
+        }
+
+        @if (Model.PageIndex < Model.TotalPages)
+        {
+            <a asp-action="Index" asp-route-pageIndex="@Model.TotalPages" asp-route-searchString="@ViewData["Search"]"
+               class="btn btn-sm btn-outline-secondary ms-1">尾页</a>
+        }
+        else
+        {
+            <button class="btn btn-sm btn-outline-secondary ms-1" disabled>尾页</button>
+        }
+    </div>
+</div>
